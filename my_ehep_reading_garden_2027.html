@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="totoro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My EHEP Reading Garden — 2027</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand (cozy Ghibli-like headings), Inter (crisp body), JetBrains Mono (arXiv/BibTeX) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =====================================================================
+       Studio Ghibli-Inspired Themes (Saved in localStorage)
+       ===================================================================== */
+    :root,
+    [data-theme="totoro"] {
+      --bg-page: #f5f2e6;
+      --bg-gradient: radial-gradient(circle at 12% 8%, rgba(169, 207, 224, 0.45) 0%, transparent 42%),
+                     radial-gradient(circle at 88% 12%, rgba(196, 219, 177, 0.5) 0%, transparent 45%),
+                     radial-gradient(circle at 50% 95%, rgba(235, 214, 180, 0.35) 0%, transparent 50%);
+      --bg-card: #fffdf7;
+      --bg-card-soft: #f0ecdc;
+      --bg-input: #faf8f0;
+      --border: #dcd5be;
+      --border-strong: #c4bba0;
+      --text-main: #2d3a2f;
+      --text-muted: #5d6e60;
+      --text-soft: #809082;
+      --accent: #5d8a66;
+      --accent-hover: #4b7353;
+      --accent-soft: #e4efe3;
+      --accent-text: #2e5436;
+      --sky: #7caac4;
+      --sky-soft: #e4f0f7;
+      --coral: #d47a63;
+      --coral-soft: #faeae5;
+      --amber: #d9a441;
+      --amber-soft: #fbf3df;
+      --shadow: 0 8px 26px rgba(65, 82, 62, 0.07);
+    }
+
+    [data-theme="kiki"] {
+      --bg-page: #f8eff2;
+      --bg-gradient: radial-gradient(circle at 15% 10%, rgba(246, 206, 186, 0.55) 0%, transparent 45%),
+                     radial-gradient(circle at 85% 12%, rgba(208, 194, 232, 0.5) 0%, transparent 45%),
+                     radial-gradient(circle at 50% 90%, rgba(247, 218, 224, 0.45) 0%, transparent 50%);
+      --bg-card: #fffafd;
+      --bg-card-soft: #f3e6ec;
+      --bg-input: #fcf5f8;
+      --border: #e0ccd6;
+      --border-strong: #ccb0bf;
+      --text-main: #3a2b42;
+      --text-muted: #6e5977;
+      --text-soft: #96809e;
+      --accent: #b8667e;
+      --accent-hover: #9e5268;
+      --accent-soft: #f8e5eb;
+      --accent-text: #7d364b;
+      --sky: #8574b5;
+      --sky-soft: #eeeaf8;
+      --coral: #d47c64;
+      --coral-soft: #fcebe5;
+      --amber: #d69d52;
+      --amber-soft: #fbf1e2;
+      --shadow: 0 8px 26px rgba(92, 61, 88, 0.08);
+    }
+
+    [data-theme="spirited"] {
+      --bg-page: #182328;
+      --bg-gradient: radial-gradient(circle at 15% 10%, rgba(235, 168, 79, 0.14) 0%, transparent 42%),
+                     radial-gradient(circle at 85% 15%, rgba(90, 148, 158, 0.18) 0%, transparent 45%),
+                     radial-gradient(circle at 50% 95%, rgba(214, 118, 86, 0.12) 0%, transparent 50%);
+      --bg-card: #213037;
+      --bg-card-soft: #1c292f;
+      --bg-input: #172227;
+      --border: #334852;
+      --border-strong: #46616e;
+      --text-main: #f4ecdc;
+      --text-muted: #b6c4c7;
+      --text-soft: #81969b;
+      --accent: #e5a94c;
+      --accent-hover: #d1963c;
+      --accent-soft: rgba(229, 169, 76, 0.16);
+      --accent-text: #f7c979;
+      --sky: #7cb6c4;
+      --sky-soft: rgba(124, 182, 196, 0.16);
+      --coral: #e0826b;
+      --coral-soft: rgba(224, 130, 107, 0.16);
+      --amber: #e5a94c;
+      --amber-soft: rgba(229, 169, 76, 0.16);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Base Typography & Theme Application */
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-page);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    h1, h2, h3, .font-cozy {
+      font-family: 'Quicksand', 'Inter', system-ui, sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .ghibli-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 1.25rem;
+      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.25s ease;
+    }
+
+    .ghibli-soft {
+      background-color: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: 0.95rem;
+    }
+
+    .ghibli-input {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 0.75rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .ghibli-input::placeholder {
+      color: var(--text-soft);
+    }
+    .ghibli-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-radius: 0.75rem;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+    .btn-accent:active {
+      transform: scale(0.97);
+    }
+    [data-theme="spirited"] .btn-accent {
+      color: #182328;
+      font-weight: 600;
+    }
+
+    .btn-soft {
+      background-color: var(--bg-card-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-soft:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    /* Gentle floating leaf / cloud motif */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+    .float-slow {
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+    .float-slower {
+      animation: gentleFloat 7s ease-in-out infinite 1s;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeInUp 0.25s ease-out;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* =====================================================================
+       Living Animated Anime Companion ("Mochi")
+       ===================================================================== */
+    @keyframes mochiBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes mochiJump {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      25% { transform: translateY(-14px) scale(0.95, 1.06); }
+      50% { transform: translateY(0px) scale(1.08, 0.92); }
+      75% { transform: translateY(-8px) scale(0.98, 1.03); }
+    }
+    @keyframes mochiGhostFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); opacity: 0.88; }
+      50% { transform: translateY(-8px) rotate(2deg); opacity: 0.72; }
+    }
+    @keyframes mochiBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.12); }
+    }
+    @keyframes mochiSparkle {
+      0% { opacity: 0; transform: translateY(4px) scale(0.5); }
+      40% { opacity: 1; transform: translateY(-8px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-20px) scale(0.7); }
+    }
+    @keyframes mochiHighlightPulse {
+      0% { box-shadow: 0 0 0 0 var(--accent); }
+      50% { box-shadow: 0 0 0 8px var(--accent-soft); }
+      100% { box-shadow: 0 0 0 0 transparent; }
+    }
+
+    .mochi-anim-idle { animation: mochiBob 3.4s ease-in-out infinite; }
+    .mochi-anim-happy, .mochi-anim-proud, .mochi-anim-revived { animation: mochiJump 0.8s ease-in-out 2; }
+    .mochi-anim-broken { animation: mochiGhostFloat 3.6s ease-in-out infinite; }
+    .mochi-anim-sleepy { animation: mochiBob 5s ease-in-out infinite; }
+    .mochi-eye-blink { transform-origin: center; transform-box: fill-box; animation: mochiBlink 4.2s infinite; }
+
+    .mochi-particle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 15px;
+      animation: mochiSparkle 1.2s ease-out forwards;
+    }
+
+    .guide-highlight {
+      animation: mochiHighlightPulse 1.4s ease-in-out 2;
+      border-color: var(--accent) !important;
+    }
+
+    #mochi-widget {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    #mochi-bubble {
+      max-width: 300px;
+      border-radius: 1.1rem;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      color: var(--text-main);
+    }
+
+    #mochi-avatar-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 9999px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    #mochi-avatar-btn:hover {
+      transform: scale(1.06);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body class="antialiased pb-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-7">
+
+    <!-- ===================================================================
+         1. Header, Theme Switcher & Daily 30+ Min Streak Dashboard
+         =================================================================== -->
+    <header class="ghibli-card p-5 sm:p-8 relative overflow-hidden">
+      <!-- Subtle decorative Ghibli clouds & leaves SVG -->
+      <svg class="pointer-events-none select-none absolute -top-2 right-6 w-28 h-16 opacity-25 float-slow" viewBox="0 0 120 60" fill="currentColor" style="color: var(--sky);">
+        <path d="M25 46h64a16 16 0 0 0 2-32 22 22 0 0 0-42-6 18 18 0 0 0-24 14 12 12 0 0 0 0 24z"/>
+      </svg>
+      <svg class="pointer-events-none select-none absolute bottom-2 right-36 w-7 h-7 opacity-35 float-slower" viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent);">
+        <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+      </svg>
+
+      <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium" style="background: var(--accent-soft); color: var(--accent-text);">
+            <span>🌿</span>
+            <span id="today-date-label">EHEP Reading Sanctuary</span>
+            <span class="opacity-50">•</span>
+            <span id="save-status" class="font-semibold">Saved locally</span>
+          </div>
+          <h1 class="font-cozy text-3xl sm:text-4xl font-bold tracking-tight flex items-center gap-2.5">
+            <span>My EHEP Reading Garden — 2027</span>
+            <span class="text-2xl float-slow inline-block" aria-hidden="true">✨</span>
+          </h1>
+          <p class="text-sm sm:text-base max-w-2xl" style="color: var(--text-muted);">
+            30+ quiet minutes a day with silicon detectors, CMS/ATLAS, and ML in HEP — turning curiosity into real intuition.
+          </p>
+        </div>
+
+        <!-- Theme Switcher + Backup Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select
+            id="theme-select"
+            aria-label="Choose theme"
+            class="ghibli-input text-xs font-medium px-3 py-2 cursor-pointer"
+          >
+            <option value="totoro">🌿 Totoro Meadow</option>
+            <option value="kiki">🎀 Kiki's Dusk</option>
+            <option value="spirited">🏮 Spirited Twilight</option>
+          </select>
+
+          <button id="export-json-btn" type="button" class="btn-soft text-xs font-medium px-3 py-2 inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            Export JSON
+          </button>
+
+          <label class="btn-soft text-xs font-medium px-3 py-2 inline-flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12" />
+            </svg>
+            Import JSON
+            <input id="import-json-input" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Streak & Reading Stats Grid -->
+      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="ghibli-soft p-4">
+          <div class="flex items-center justify-between text-xs font-medium" style="color: var(--text-muted);">
+            <span>Current Streak</span>
+            <span>🔥</span>
+          </div>
+          <p id="stat-streak" class="font-cozy text-2xl sm:text-3xl font-bold mt-1" style="color: var(--accent-text);">0 days</p>
+          <p class="text-[11px] mt-0.5" style="color: var(--text-soft);">Consecutive days ≥ 30 min</p>
+        </div>
+
+        <div class="ghibli-soft p-4">
+          <div class="flex items-center justify-between text-xs font-medium" style="color: var(--text-muted);">
+            <span>Total Reading Days</span>
+            <span>📖</span>
+          </div>
+          <p id="stat-total-days" class="font-cozy text-2xl sm:text-3xl font-bold mt-1">0</p>
+          <p id="stat-total-mins" class="text-[11px] mt-0.5" style="color: var(--text-soft);">0 total mins logged</p>
+        </div>
+
+        <div class="ghibli-soft p-4">
+          <div class="flex items-center justify-between text-xs font-medium" style="color: var(--text-muted);">
+            <span>Papers Summarized</span>
+            <span>🌸</span>
+          </div>
+          <p id="stat-summarized" class="font-cozy text-2xl sm:text-3xl font-bold mt-1">0</p>
+          <p id="stat-library-count" class="text-[11px] mt-0.5" style="color: var(--text-soft);">0 papers in library</p>
+        </div>
+
+        <div class="ghibli-soft p-4">
+          <div class="flex items-center justify-between text-xs font-medium" style="color: var(--text-muted);">
+            <span>Today's Goal (30+m)</span>
+            <span id="stat-today-badge" class="font-semibold" style="color: var(--accent-text);">0 / 30m</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full mt-3 overflow-hidden" style="background: var(--border);">
+            <div id="stat-today-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--accent);"></div>
+          </div>
+          <p id="stat-today-note" class="text-[11px] mt-2" style="color: var(--text-soft);">Log 30+ mins to water today's sprout 🌱</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         2. Daily Reading Log (Variable Target Tracker)
+         =================================================================== -->
+    <section id="section-daily-log" class="ghibli-card p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <h2 class="font-cozy text-xl sm:text-2xl font-bold flex items-center gap-2">
+            <span>🍵</span>
+            <span>Daily Reading Log</span>
+          </h2>
+          <p class="text-xs sm:text-sm mt-0.5" style="color: var(--text-muted);">
+            Record where you started, where you stopped, what clicked, and what still feels foggy.
+          </p>
+        </div>
+        <span id="log-form-mode" class="hidden text-xs font-medium px-3 py-1 rounded-full self-start sm:self-auto" style="background: var(--amber-soft); color: var(--amber);">
+          Editing log entry
+        </span>
+      </div>
+
+      <form id="daily-log-form" class="ghibli-soft p-4 sm:p-5 space-y-4">
+        <input type="hidden" id="log-edit-id" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+          <div class="lg:col-span-3">
+            <label for="log-date" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Date</label>
+            <input id="log-date" type="date" class="ghibli-input w-full px-3 py-2 text-sm" required />
+          </div>
+
+          <div class="lg:col-span-5">
+            <label for="log-paper" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Paper Being Read</label>
+            <input
+              id="log-paper"
+              type="text"
+              list="paper-suggestions"
+              placeholder="Pick from library or type title..."
+              class="ghibli-input w-full px-3 py-2 text-sm"
+              required
+            />
+            <datalist id="paper-suggestions"></datalist>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="log-minutes" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Minutes Read</label>
+            <input
+              id="log-minutes"
+              type="number"
+              min="1"
+              max="600"
+              value="35"
+              class="ghibli-input w-full px-3 py-2 text-sm font-semibold"
+              required
+            />
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="log-target" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Daily Target</label>
+            <input
+              id="log-target"
+              type="text"
+              placeholder="e.g., 1 section / 40m"
+              class="ghibli-input w-full px-3 py-2 text-sm"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="log-start" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Started At</label>
+            <input id="log-start" type="text" placeholder="e.g., Sec 2.1 / p. 4" class="ghibli-input w-full px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label for="log-finish" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Finished At</label>
+            <input id="log-finish" type="text" placeholder="e.g., Sec 3.2 / p. 9" class="ghibli-input w-full px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div>
+            <label for="log-learned" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--accent-text);">Key Takeaways — What I Learned</label>
+            <textarea
+              id="log-learned"
+              rows="2"
+              placeholder="Main physics insight, detector behavior, or ML architecture takeaway..."
+              class="ghibli-input w-full px-3 py-2 text-sm resize-y"
+            ></textarea>
+          </div>
+          <div>
+            <label for="log-unclear" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--coral);">Still Unclear — What I Haven't Understood Yet</label>
+            <textarea
+              id="log-unclear"
+              rows="2"
+              placeholder="Confusing derivation or question to ask mentors (Prof. S. Raj / Prof. R. Singh)..."
+              class="ghibli-input w-full px-3 py-2 text-sm resize-y"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <p id="log-streak-hint" class="text-xs font-medium" style="color: var(--accent-text);">
+            🌿 35 mins counts toward your daily 30+ min streak!
+          </p>
+          <div class="flex items-center gap-2">
+            <button id="log-cancel-edit-btn" type="button" class="hidden btn-soft text-xs font-medium px-4 py-2">
+              Cancel
+            </button>
+            <button id="log-submit-btn" type="submit" class="btn-accent text-sm font-medium px-5 py-2 shadow-sm">
+              Save Reading Session
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Recent Daily Logs Timeline -->
+      <div class="mt-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-cozy text-base font-bold" style="color: var(--text-main);">Recent Sessions</h3>
+          <span id="logs-count-label" class="text-xs" style="color: var(--text-soft);">0 sessions</span>
+        </div>
+        <div id="daily-logs-timeline" class="space-y-3 max-h-[420px] overflow-y-auto pr-1">
+          <!-- Rendered by JS -->
+        </div>
+        <p id="daily-logs-empty" class="hidden text-center text-sm py-8 italic" style="color: var(--text-soft);">
+          No sessions logged yet. Start with 30 calm minutes today!
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. Research Paper Library (Expandable Cards + Filters)
+         =================================================================== -->
+    <section id="section-paper-library" class="ghibli-card p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-cozy text-xl sm:text-2xl font-bold flex items-center gap-2">
+            <span>📚</span>
+            <span>EHEP Research Paper Library</span>
+          </h2>
+          <p class="text-xs sm:text-sm mt-0.5" style="color: var(--text-muted);">
+            Deep-reading notes, detector setups, metrics, follow-up arXiv IDs, and one-click BibTeX keys.
+          </p>
+        </div>
+        <button id="toggle-add-paper-btn" type="button" class="btn-accent text-sm font-medium px-4 py-2.5 self-start sm:self-auto shadow-sm">
+          + Add Paper
+        </button>
+      </div>
+
+      <!-- Status Summary Pills & Topic Balance Bar -->
+      <div class="space-y-3 mb-5">
+        <div id="status-summary-pills" class="flex flex-wrap gap-2">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="ghibli-soft p-3">
+          <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider mb-2" style="color: var(--text-muted);">
+            <span>Topic Balance</span>
+            <span id="topic-balance-total">0 tags</span>
+          </div>
+          <div id="topic-balance-bar" class="w-full h-2.5 rounded-full overflow-hidden flex gap-0.5" style="background: var(--border);"></div>
+          <div id="topic-balance-legend" class="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[11px]" style="color: var(--text-muted);"></div>
+        </div>
+      </div>
+
+      <!-- Collapsible Add / Edit Paper Form -->
+      <form id="paper-form" class="hidden ghibli-soft p-4 sm:p-5 mb-6 space-y-4 animate-fade">
+        <input type="hidden" id="paper-edit-id" value="" />
+        <div class="flex items-center justify-between">
+          <h3 id="paper-form-title" class="font-cozy text-base font-bold">Add New Research Paper</h3>
+          <button id="close-paper-form-btn" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg btn-soft">Close</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-6">
+            <label for="paper-title" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Paper Title *</label>
+            <input id="paper-title" type="text" placeholder="e.g., ParticleNet: Jet Tagging via Particle Clouds" class="ghibli-input w-full px-3 py-2 text-sm" required />
+          </div>
+          <div class="sm:col-span-4">
+            <label for="paper-author" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">First Author / Collaboration</label>
+            <input id="paper-author" type="text" placeholder="e.g., CMS Collaboration / H. Qu" class="ghibli-input w-full px-3 py-2 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="paper-year" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Year</label>
+            <input id="paper-year" type="number" min="1950" max="2035" placeholder="2026" class="ghibli-input w-full px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-5">
+            <label for="paper-link" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Link (arXiv / DOI / INSPIRE-HEP)</label>
+            <input id="paper-link" type="url" placeholder="https://arxiv.org/abs/..." class="ghibli-input w-full px-3 py-2 text-sm font-mono-code text-xs" />
+          </div>
+          <div class="sm:col-span-3">
+            <label for="paper-status" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Status</label>
+            <select id="paper-status" class="ghibli-input w-full px-3 py-2 text-sm">
+              <option value="To Read">To Read</option>
+              <option value="Skimming">Skimming</option>
+              <option value="Deep Reading">Deep Reading</option>
+              <option value="Summarized">Summarized</option>
+              <option value="Key Reference">Key Reference</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="paper-priority" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Priority</label>
+            <select id="paper-priority" class="ghibli-input w-full px-3 py-2 text-sm">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="paper-bibtex" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">BibTeX Key</label>
+            <input id="paper-bibtex" type="text" placeholder="Qu2020ParticleNet" class="ghibli-input w-full px-3 py-2 text-xs font-mono-code" />
+          </div>
+        </div>
+
+        <!-- Tag Picker + Custom Tag Input -->
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Tags</label>
+          <div id="paper-form-tags" class="flex flex-wrap gap-1.5 mb-2"></div>
+          <div class="flex gap-2 max-w-sm">
+            <input id="custom-tag-input" type="text" placeholder="Add custom tag (e.g., Calorimetry)" class="ghibli-input flex-1 px-3 py-1.5 text-xs" />
+            <button id="add-custom-tag-btn" type="button" class="btn-soft text-xs font-medium px-3 py-1.5">+ Tag</button>
+          </div>
+        </div>
+
+        <!-- Deep-Reading Prompts -->
+        <div class="pt-2 border-t grid grid-cols-1 md:grid-cols-2 gap-3" style="border-color: var(--border);">
+          <div class="md:col-span-2">
+            <label for="paper-summary" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">One-Line Summary</label>
+            <input id="paper-summary" type="text" placeholder="What problem does this paper actually solve?" class="ghibli-input w-full px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label for="paper-setup" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Detector / Methodology Setup</label>
+            <textarea id="paper-setup" rows="2" placeholder="e.g., CMS Phase-2 Tracker, GNN, BDT, FLUKA/Geant4..." class="ghibli-input w-full px-3 py-2 text-sm"></textarea>
+          </div>
+          <div>
+            <label for="paper-metrics" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Key Equations / Metrics</label>
+            <textarea id="paper-metrics" rows="2" placeholder="Resolution, efficiency, S/B, hit rate, AUC..." class="ghibli-input w-full px-3 py-2 text-sm"></textarea>
+          </div>
+          <div>
+            <label for="paper-questions" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--coral);">Open Questions / Confusion Points</label>
+            <textarea id="paper-questions" rows="2" placeholder="What should I clarify or discuss with my mentors?" class="ghibli-input w-full px-3 py-2 text-sm"></textarea>
+          </div>
+          <div>
+            <label for="paper-relevance" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--accent-text);">Relevance to My Work / MS Thesis</label>
+            <textarea id="paper-relevance" rows="2" placeholder="How does this connect to my FLUKA/silicon simulations or Summer 2027 goals?" class="ghibli-input w-full px-3 py-2 text-sm"></textarea>
+          </div>
+          <div class="md:col-span-2">
+            <label for="paper-followup" class="block text-[11px] font-semibold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Follow-up Papers Queue (arXiv IDs cited to read next)</label>
+            <input id="paper-followup" type="text" placeholder="e.g., 1902.08570, 2202.03772" class="ghibli-input w-full px-3 py-2 text-xs font-mono-code" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="cancel-paper-form-btn" type="button" class="btn-soft text-xs font-medium px-4 py-2">Cancel</button>
+          <button type="submit" class="btn-accent text-sm font-medium px-5 py-2 shadow-sm">Save Paper</button>
+        </div>
+      </form>
+
+      <!-- Search & Filters -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-5">
+        <div class="sm:col-span-6 relative">
+          <input
+            id="paper-search"
+            type="text"
+            placeholder="Search title, author, collaboration, or notes..."
+            class="ghibli-input w-full pl-9 pr-3 py-2 text-sm"
+          />
+          <svg class="w-4 h-4 absolute left-3 top-2.5 opacity-55" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" />
+          </svg>
+        </div>
+        <div class="sm:col-span-3">
+          <select id="filter-status" class="ghibli-input w-full px-3 py-2 text-sm">
+            <option value="All">All Statuses</option>
+            <option value="To Read">To Read</option>
+            <option value="Skimming">Skimming</option>
+            <option value="Deep Reading">Deep Reading</option>
+            <option value="Summarized">Summarized</option>
+            <option value="Key Reference">Key Reference</option>
+          </select>
+        </div>
+        <div class="sm:col-span-3">
+          <select id="filter-tag" class="ghibli-input w-full px-3 py-2 text-sm">
+            <option value="All">All Tags</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Expandable Paper Cards List -->
+      <div id="papers-container" class="space-y-3.5">
+        <!-- Rendered by JS -->
+      </div>
+      <p id="papers-empty" class="hidden text-center text-sm py-10 italic" style="color: var(--text-soft);">
+        No papers match your current filter. Try clearing the search or adding a new paper!
+      </p>
+    </section>
+
+    <footer class="text-center text-xs pb-4" style="color: var(--text-soft);">
+      Saved locally in your browser (<span class="font-mono-code">localStorage</span>) • Ready for GitHub Pages • Use Export JSON to back up across devices 🌿
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg opacity-0 pointer-events-none translate-y-2" style="background: var(--text-main); color: var(--bg-card);">
+    Saved!
+  </div>
+
+  <!-- Living Animated Anime Companion ("Mochi") Floating Widget -->
+  <div id="mochi-widget" aria-live="polite">
+    <!-- Collapsible Speech Bubble + Guided Actions + Stage Preview -->
+    <div id="mochi-bubble" class="animate-fade hidden">
+      <div class="flex items-start justify-between gap-2 mb-1.5">
+        <div>
+          <span class="font-cozy font-bold text-sm" style="color: var(--accent-text);">Mochi</span>
+          <span id="mochi-stage-badge" class="ml-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent-text);">
+            Newborn Sprout
+          </span>
+        </div>
+        <button id="mochi-close-btn" type="button" class="text-xs opacity-60 hover:opacity-100 px-1" aria-label="Hide Mochi guide">✕</button>
+      </div>
+
+      <p id="mochi-speech-text" class="text-xs mb-2.5" style="color: var(--text-main);">
+        Ready to start 30+ mins of EHEP reading today?
+      </p>
+
+      <!-- Quick "Where to add what" Guided Tips -->
+      <div class="border-t pt-2 mb-2 space-y-1.5" style="border-color: var(--border);">
+        <p class="text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-soft);">Where to add what</p>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-guide="log" class="btn-soft text-[11px] px-2.5 py-1">🍵 Log 30+m</button>
+          <button type="button" data-guide="paper" class="btn-soft text-[11px] px-2.5 py-1">📚 Add Paper</button>
+          <button type="button" data-guide="filter" class="btn-soft text-[11px] px-2.5 py-1">🔍 Filter</button>
+          <button type="button" data-guide="export" class="btn-soft text-[11px] px-2.5 py-1">💾 Export</button>
+        </div>
+      </div>
+
+      <!-- Preview Stages Toggle -->
+      <div class="border-t pt-2" style="border-color: var(--border);">
+        <button id="mochi-preview-toggle" type="button" class="text-[11px] font-medium underline cursor-pointer" style="color: var(--sky);">
+          Preview Stages &amp; Expressions
+        </button>
+        <div id="mochi-preview-panel" class="hidden mt-2 space-y-1.5">
+          <div class="flex flex-wrap gap-1">
+            <button type="button" data-preview-stage="0" class="btn-soft text-[10px] px-2 py-0.5">👻 Broken</button>
+            <button type="button" data-preview-stage="1" class="btn-soft text-[10px] px-2 py-0.5">🌱 Newborn</button>
+            <button type="button" data-preview-stage="2" class="btn-soft text-[10px] px-2 py-0.5">🍃 Kid</button>
+            <button type="button" data-preview-stage="3" class="btn-soft text-[10px] px-2 py-0.5">🤓 Scholar</button>
+            <button type="button" data-preview-stage="4" class="btn-soft text-[10px] px-2 py-0.5">🔮 Grad</button>
+            <button type="button" data-preview-stage="5" class="btn-soft text-[10px] px-2 py-0.5">✨ Elder</button>
+          </div>
+          <div class="flex flex-wrap gap-1 items-center">
+            <span class="text-[10px]" style="color: var(--text-soft);">Mood:</span>
+            <button type="button" data-preview-mood="idle" class="btn-soft text-[10px] px-1.5 py-0.5">Idle</button>
+            <button type="button" data-preview-mood="happy" class="btn-soft text-[10px] px-1.5 py-0.5">Happy</button>
+            <button type="button" data-preview-mood="proud" class="btn-soft text-[10px] px-1.5 py-0.5">Proud</button>
+            <button type="button" data-preview-mood="sleepy" class="btn-soft text-[10px] px-1.5 py-0.5">Sleepy</button>
+            <button type="button" id="mochi-preview-reset" class="text-[10px] underline ml-1" style="color: var(--accent-text);">Live</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Animated Avatar Button -->
+    <button id="mochi-avatar-btn" type="button" aria-label="Open Mochi companion guide" title="Click Mochi for reading tips!">
+      <div id="mochi-svg-host" class="w-[78px] h-[78px] flex items-center justify-center"></div>
+      <div id="mochi-particles" class="absolute inset-0 pointer-events-none overflow-visible"></div>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'ghibli_ehep_paper_tracker_2027_v2';
+      const DEFAULT_TAGS = [
+        'Silicon Detectors',
+        'CMS/ATLAS',
+        'ML in HEP',
+        'Trigger/DAQ',
+        'Geant4/FLUKA',
+        'Review',
+      ];
+      const STATUS_LIST = [
+        'To Read',
+        'Skimming',
+        'Deep Reading',
+        'Summarized',
+        'Key Reference',
+      ];
+      const TOPIC_COLORS = ['#5d8a66', '#7caac4', '#d47a63', '#d9a441', '#9c7eb8', '#68a39e', '#c97b9b', '#8e9e5c'];
+
+      function getTodayISO() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function uid(prefix) {
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str == null ? '' : String(str);
+        return div.innerHTML;
+      }
+
+      const DEFAULT_STATE = {
+        theme: 'totoro',
+        customTags: [],
+        dailyLogs: [
+          {
+            id: 'log_sample_1',
+            date: getTodayISO(),
+            paperTitle: 'ParticleNet: Jet Tagging via Particle Clouds',
+            minutes: 35,
+            target: 'Read Sec 1–2 (35m)',
+            startedAt: 'Sec 1 / p. 1',
+            finishedAt: 'Sec 2.2 / p. 4',
+            learned: 'Treating a jet as an unordered particle cloud lets EdgeConv capture local kinematic relationships directly without losing resolution on an image grid.',
+            unclear: 'Double-check how dynamic k-NN graphs are updated between EdgeConv layers and how latency scales in Trigger/DAQ.',
+          },
+        ],
+        papers: [
+          {
+            id: 'paper_sample_1',
+            title: 'The Phase-2 Upgrade of the CMS Tracker',
+            author: 'CMS Collaboration',
+            year: '2017',
+            link: 'https://cds.cern.ch/record/2272264',
+            tags: ['Silicon Detectors', 'CMS/ATLAS'],
+            status: 'Deep Reading',
+            priority: 'High',
+            bibtex: 'CMSPhase2TrackerTDR2017',
+            summary: 'Technical design report detailing the all-silicon Inner and Outer Trackers for High-Luminosity LHC (HL-LHC).',
+            setup: 'CMS Phase-2 Outer Tracker (2S & PS pT modules) + pixel Inner Tracker, radiation-hard thin silicon sensors.',
+            metrics: 'Pileup resilience up to ⟨μ⟩ ≈ 200; Level-1 hardware track triggering at 40 MHz for pT > 2 GeV.',
+            questions: 'How does the stub-finding logic balance fake rate vs. efficiency at high η?',
+            relevance: 'Directly connects to my FLUKA silicon detector simulations and radiation damage / instrumentation interests.',
+            followup: '2009.10668, 2203.00440',
+            expanded: true,
+          },
+          {
+            id: 'paper_sample_2',
+            title: 'ParticleNet: Jet Tagging via Particle Clouds',
+            author: 'Huilin Qu & Loukas Gouskos',
+            year: '2020',
+            link: 'https://arxiv.org/abs/1902.08570',
+            tags: ['ML in HEP', 'CMS/ATLAS'],
+            status: 'Summarized',
+            priority: 'High',
+            bibtex: 'Qu2020ParticleNet',
+            summary: 'Applies dynamic graph CNNs (EdgeConv) to unordered sets of jet constituents for state-of-the-art top & quark/gluon tagging.',
+            setup: 'Dynamic k-NN graph over particle (Δη, Δφ) coordinates; PyTorch / TensorFlow training on simulated LHC jets.',
+            metrics: 'Significantly outperforms CNN/RNN jet-tagging baselines in ROC AUC and background rejection at fixed signal efficiency.',
+            questions: 'How do Lorentz-equivariant networks (like Particle Transformer / PELICAN) improve over EdgeConv?',
+            relevance: 'Great bridge between my ML regression/classification foundation and real EHEP reconstruction workflows.',
+            followup: '2202.03772, 2211.00454',
+            expanded: false,
+          },
+        ],
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          return {
+            theme: parsed.theme || 'totoro',
+            customTags: Array.isArray(parsed.customTags) ? parsed.customTags : [],
+            dailyLogs: Array.isArray(parsed.dailyLogs) ? parsed.dailyLogs : [],
+            papers: Array.isArray(parsed.papers) ? parsed.papers : [],
+          };
+        } catch (err) {
+          console.warn('Could not load saved state, using defaults:', err);
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+
+      let state = loadState();
+      let selectedFormTags = new Set();
+
+      // Track peak streak & companion runtime state
+      if (typeof state.hadStreak !== 'boolean') state.hadStreak = false;
+      let currentLiveStreak = 0;
+      let currentTodayMins = 0;
+      let mochiMood = 'idle'; // idle | happy | proud | sleepy | revived | broken
+      let mochiPreviewStage = null; // null = live from streak, 0..5 = preview
+      let mochiPreviewMood = null;
+      let mochiMoodTimer = null;
+
+      // Save helper with subtle feedback badge
+      function saveState(message) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const badge = document.getElementById('save-status');
+          if (badge) {
+            badge.textContent = 'Saved locally';
+          }
+          if (message) showToast(message);
+        } catch (err) {
+          console.error('Failed to save to localStorage:', err);
+          const badge = document.getElementById('save-status');
+          if (badge) badge.textContent = 'Save failed';
+          showToast('Could not save locally (storage full?)');
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      function getAllTags() {
+        return Array.from(new Set([...DEFAULT_TAGS, ...state.customTags]));
+      }
+
+      // Theme Switcher
+      const themeSelect = document.getElementById('theme-select');
+      function applyTheme(theme) {
+        const valid = ['totoro', 'kiki', 'spirited'].includes(theme) ? theme : 'totoro';
+        document.documentElement.setAttribute('data-theme', valid);
+        themeSelect.value = valid;
+        state.theme = valid;
+      }
+      themeSelect.addEventListener('change', (e) => {
+        applyTheme(e.target.value);
+        saveState('Theme updated');
+      });
+
+      // Header Date & Stats / Streak Calculation
+      function renderStats() {
+        const today = getTodayISO();
+        document.getElementById('today-date-label').textContent = new Date().toLocaleDateString('en-US', {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+        });
+
+        // Aggregate minutes by date
+        const minsByDate = {};
+        let totalMins = 0;
+        state.dailyLogs.forEach((log) => {
+          const m = Number(log.minutes) || 0;
+          totalMins += m;
+          if (log.date) {
+            minsByDate[log.date] = (minsByDate[log.date] || 0) + m;
+          }
+        });
+
+        // Total reading days (any day logged with >0 mins)
+        const totalReadingDays = Object.keys(minsByDate).filter((d) => minsByDate[d] > 0).length;
+
+        // Streak: consecutive days ending today (or yesterday if today isn't >=30 yet) with >=30 mins
+        const qualifies = (iso) => (minsByDate[iso] || 0) >= 30;
+        let streak = 0;
+        const cursor = new Date();
+        cursor.setHours(0, 0, 0, 0);
+        if (!qualifies(today)) {
+          cursor.setDate(cursor.getDate() - 1);
+        }
+        while (true) {
+          const iso = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}-${String(cursor.getDate()).padStart(2, '0')}`;
+          if (qualifies(iso)) {
+            streak++;
+            cursor.setDate(cursor.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+
+        const summarizedCount = state.papers.filter((p) => p.status === 'Summarized' || p.status === 'Key Reference').length;
+        const todayMins = minsByDate[today] || 0;
+        const pct = Math.min(100, Math.round((todayMins / 30) * 100));
+
+        // Update Mochi streak tracking
+        currentLiveStreak = streak;
+        currentTodayMins = todayMins;
+        if (streak >= 1 && !state.hadStreak) {
+          state.hadStreak = true;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        }
+
+        document.getElementById('stat-streak').textContent = `${streak} ${streak === 1 ? 'day' : 'days'}`;
+        document.getElementById('stat-total-days').textContent = totalReadingDays;
+        document.getElementById('stat-total-mins').textContent = `${totalMins} total mins logged`;
+        document.getElementById('stat-summarized').textContent = summarizedCount;
+        document.getElementById('stat-library-count').textContent = `${state.papers.length} ${state.papers.length === 1 ? 'paper' : 'papers'} in library`;
+        document.getElementById('stat-today-badge').textContent = `${todayMins} / 30m`;
+        document.getElementById('stat-today-bar').style.width = `${pct}%`;
+        document.getElementById('stat-today-note').textContent =
+          todayMins >= 30
+            ? 'Goal met today! Your garden is blooming 🌸'
+            : `Only ${30 - todayMins} min left to keep today's streak 🌱`;
+
+        renderMochi();
+      }
+
+      // Daily Reading Log Form & Timeline
+      const logForm = document.getElementById('daily-log-form');
+      const logDateInput = document.getElementById('log-date');
+      const logMinutesInput = document.getElementById('log-minutes');
+      const logStreakHint = document.getElementById('log-streak-hint');
+      const logEditId = document.getElementById('log-edit-id');
+      const logCancelEditBtn = document.getElementById('log-cancel-edit-btn');
+      const logFormMode = document.getElementById('log-form-mode');
+      const logSubmitBtn = document.getElementById('log-submit-btn');
+
+      logDateInput.value = getTodayISO();
+
+      function updateLogMinutesHint() {
+        const m = Number(logMinutesInput.value) || 0;
+        if (m >= 30) {
+          logStreakHint.textContent = `🌿 ${m} mins counts toward your daily 30+ min streak!`;
+          logStreakHint.style.color = 'var(--accent-text)';
+        } else {
+          logStreakHint.textContent = `☕ ${m} mins logged — add ${30 - m} more mins today to count for your streak.`;
+          logStreakHint.style.color = 'var(--text-muted)';
+        }
+      }
+      logMinutesInput.addEventListener('input', updateLogMinutesHint);
+
+      function resetLogForm() {
+        logForm.reset();
+        logEditId.value = '';
+        logDateInput.value = getTodayISO();
+        logMinutesInput.value = '35';
+        logCancelEditBtn.classList.add('hidden');
+        logFormMode.classList.add('hidden');
+        logSubmitBtn.textContent = 'Save Reading Session';
+        updateLogMinutesHint();
+      }
+      logCancelEditBtn.addEventListener('click', resetLogForm);
+
+      logForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const wasBroken = state.hadStreak && currentLiveStreak === 0;
+        const entry = {
+          id: logEditId.value || uid('log'),
+          date: logDateInput.value || getTodayISO(),
+          paperTitle: document.getElementById('log-paper').value.trim(),
+          minutes: Math.max(1, Number(logMinutesInput.value) || 0),
+          target: document.getElementById('log-target').value.trim(),
+          startedAt: document.getElementById('log-start').value.trim(),
+          finishedAt: document.getElementById('log-finish').value.trim(),
+          learned: document.getElementById('log-learned').value.trim(),
+          unclear: document.getElementById('log-unclear').value.trim(),
+        };
+        if (!entry.paperTitle) return;
+
+        if (logEditId.value) {
+          const idx = state.dailyLogs.findIndex((l) => l.id === logEditId.value);
+          if (idx !== -1) state.dailyLogs[idx] = entry;
+          saveState('Reading session updated');
+        } else {
+          state.dailyLogs.unshift(entry);
+          saveState('Reading session logged 🌿');
+        }
+
+        state.dailyLogs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        resetLogForm();
+        renderDailyLogs();
+        renderStats();
+
+        if (wasBroken && entry.minutes >= 30) {
+          triggerMochiReaction('revived', 'I’m revived!! Thank you for coming back to read with me ✨🌱', ['✨', '💚', '🌱', '⭐']);
+        } else if (entry.minutes >= 30) {
+          triggerMochiReaction('happy', `Yay! ${entry.minutes} mins logged — my leaf is growing stronger!`, ['⭐', '✨', '💚', '🌸']);
+        } else {
+          triggerMochiReaction('happy', `Nice start! Log ${30 - (currentTodayMins || 0)} more mins today to keep growing!`, ['🍃', '✨']);
+        }
+      });
+
+      // Paper Library Helpers
+      const paperForm = document.getElementById('paper-form');
+      const paperEditId = document.getElementById('paper-edit-id');
+      const paperFormTagsContainer = document.getElementById('paper-form-tags');
+      const paperSearch = document.getElementById('paper-search');
+      const filterStatus = document.getElementById('filter-status');
+      const filterTag = document.getElementById('filter-tag');
+
+      function updatePaperSuggestions() {
+        const datalist = document.getElementById('paper-suggestions');
+        datalist.innerHTML = state.papers
+          .map((p) => `<option value="${escapeHTML(p.title)}"></option>`)
+          .join('');
+      }
+
+      function renderTagOptions() {
+        const allTags = getAllTags();
+        const currentFilterVal = filterTag.value || 'All';
+        filterTag.innerHTML =
+          '<option value="All">All Tags</option>' +
+          allTags.map((t) => `<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join('');
+        filterTag.value = allTags.includes(currentFilterVal) ? currentFilterVal : 'All';
+
+        paperFormTagsContainer.innerHTML = '';
+        allTags.forEach((tag) => {
+          const active = selectedFormTags.has(tag);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = active ? `✓ ${tag}` : tag;
+          btn.className = 'text-xs font-medium px-2.5 py-1 rounded-full transition-colors cursor-pointer';
+          btn.style.background = active ? 'var(--accent)' : 'var(--bg-card)';
+          btn.style.color = active ? (state.theme === 'spirited' ? '#182328' : '#ffffff') : 'var(--text-muted)';
+          btn.style.border = `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`;
+          btn.addEventListener('click', () => {
+            if (selectedFormTags.has(tag)) selectedFormTags.delete(tag);
+            else selectedFormTags.add(tag);
+            renderTagOptions();
+          });
+          paperFormTagsContainer.appendChild(btn);
+        });
+      }
+
+      document.getElementById('add-custom-tag-btn').addEventListener('click', () => {
+        const input = document.getElementById('custom-tag-input');
+        const val = input.value.trim();
+        if (!val) return;
+        if (!getAllTags().includes(val)) {
+          state.customTags.push(val);
+        }
+        selectedFormTags.add(val);
+        input.value = '';
+        saveState(`Tag "${val}" added`);
+        renderTagOptions();
+      });
+
+      function openPaperForm(paper = null) {
+        paperForm.classList.remove('hidden');
+        if (paper) {
+          document.getElementById('paper-form-title').textContent = 'Edit Research Paper';
+          paperEditId.value = paper.id;
+          document.getElementById('paper-title').value = paper.title || '';
+          document.getElementById('paper-author').value = paper.author || '';
+          document.getElementById('paper-year').value = paper.year || '';
+          document.getElementById('paper-link').value = paper.link || '';
+          document.getElementById('paper-status').value = paper.status || 'To Read';
+          document.getElementById('paper-priority').value = paper.priority || 'Medium';
+          document.getElementById('paper-bibtex').value = paper.bibtex || '';
+          document.getElementById('paper-summary').value = paper.summary || '';
+          document.getElementById('paper-setup').value = paper.setup || '';
+          document.getElementById('paper-metrics').value = paper.metrics || '';
+          document.getElementById('paper-questions').value = paper.questions || '';
+          document.getElementById('paper-relevance').value = paper.relevance || '';
+          document.getElementById('paper-followup').value = paper.followup || '';
+          selectedFormTags = new Set(paper.tags || []);
+        } else {
+          document.getElementById('paper-form-title').textContent = 'Add New Research Paper';
+          paperForm.reset();
+          paperEditId.value = '';
+          selectedFormTags = new Set();
+        }
+        renderTagOptions();
+        paperForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function closePaperForm() {
+        paperForm.classList.add('hidden');
+        paperEditId.value = '';
+        paperForm.reset();
+        selectedFormTags = new Set();
+      }
+
+      document.getElementById('toggle-add-paper-btn').addEventListener('click', () => {
+        if (paperForm.classList.contains('hidden')) openPaperForm(null);
+        else closePaperForm();
+      });
+      document.getElementById('close-paper-form-btn').addEventListener('click', closePaperForm);
+      document.getElementById('cancel-paper-form-btn').addEventListener('click', closePaperForm);
+
+      paperForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const paperObj = {
+          id: paperEditId.value || uid('paper'),
+          title: document.getElementById('paper-title').value.trim(),
+          author: document.getElementById('paper-author').value.trim(),
+          year: document.getElementById('paper-year').value.trim(),
+          link: document.getElementById('paper-link').value.trim(),
+          tags: Array.from(selectedFormTags),
+          status: document.getElementById('paper-status').value,
+          priority: document.getElementById('paper-priority').value,
+          bibtex: document.getElementById('paper-bibtex').value.trim(),
+          summary: document.getElementById('paper-summary').value.trim(),
+          setup: document.getElementById('paper-setup').value.trim(),
+          metrics: document.getElementById('paper-metrics').value.trim(),
+          questions: document.getElementById('paper-questions').value.trim(),
+          relevance: document.getElementById('paper-relevance').value.trim(),
+          followup: document.getElementById('paper-followup').value.trim(),
+          expanded: true,
+        };
+        if (!paperObj.title) return;
+
+        if (paperEditId.value) {
+          const idx = state.papers.findIndex((p) => p.id === paperEditId.value);
+          if (idx !== -1) state.papers[idx] = paperObj;
+          saveState('Paper updated');
+        } else {
+          state.papers.unshift(paperObj);
+          saveState('Paper added to garden 📚');
+        }
+        closePaperForm();
+        renderAll();
+        if (paperObj.status === 'Summarized' || paperObj.status === 'Key Reference') {
+          triggerMochiReaction('proud', 'Look at that summary! Our physics library is glowing!', ['🍃', '🌸', '✨', '⭐']);
+        } else {
+          triggerMochiReaction('happy', 'Ooh, a new EHEP paper! I saved it safely in your library!', ['📚', '✨', '💚']);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`Copied "${text}"`);
+      }
+
+      function renderDailyLogs() {
+        const container = document.getElementById('daily-logs-timeline');
+        const emptyEl = document.getElementById('daily-logs-empty');
+        const countEl = document.getElementById('logs-count-label');
+        if (!container || !emptyEl || !countEl) return;
+
+        container.innerHTML = '';
+        countEl.textContent = `${state.dailyLogs.length} ${state.dailyLogs.length === 1 ? 'session' : 'sessions'}`;
+
+        if (state.dailyLogs.length === 0) {
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        state.dailyLogs.forEach((log) => {
+          const card = document.createElement('div');
+          card.className = 'ghibli-soft p-3.5 sm:p-4 space-y-2 animate-fade';
+          const mins = Number(log.minutes) || 0;
+          const metGoal = mins >= 30;
+          card.innerHTML = `
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono-code text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);">
+                    ${escapeHTML(log.date || '')}
+                  </span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background: ${metGoal ? 'var(--accent-soft)' : 'var(--amber-soft)'}; color: ${metGoal ? 'var(--accent-text)' : 'var(--amber)'};">
+                    ${mins}m ${metGoal ? '✓' : ''}
+                  </span>
+                  ${log.target ? `<span class="text-[11px]" style="color: var(--text-soft);">Target: ${escapeHTML(log.target)}</span>` : ''}
+                </div>
+                <h4 class="font-cozy font-bold text-sm mt-1.5" style="color: var(--text-main);">${escapeHTML(log.paperTitle || '')}</h4>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-action="edit-log" data-id="${log.id}" class="btn-soft text-[11px] px-2.5 py-1">Edit</button>
+                <button type="button" data-action="delete-log" data-id="${log.id}" class="btn-soft text-[11px] px-2 py-1" style="color: var(--coral);">Delete</button>
+              </div>
+            </div>
+            ${
+              log.startedAt || log.finishedAt
+                ? `<p class="text-xs" style="color: var(--text-muted);">
+                     <span class="font-semibold">From:</span> ${escapeHTML(log.startedAt || '—')}
+                     <span class="mx-1.5 opacity-50">→</span>
+                     <span class="font-semibold">To:</span> ${escapeHTML(log.finishedAt || '—')}
+                   </p>`
+                : ''
+            }
+            ${
+              log.learned
+                ? `<p class="text-xs leading-relaxed" style="color: var(--text-main);">
+                     <span class="font-semibold" style="color: var(--accent-text);">Learned:</span> ${escapeHTML(log.learned)}
+                   </p>`
+                : ''
+            }
+            ${
+              log.unclear
+                ? `<p class="text-xs leading-relaxed" style="color: var(--text-main);">
+                     <span class="font-semibold" style="color: var(--coral);">Still unclear:</span> ${escapeHTML(log.unclear)}
+                   </p>`
+                : ''
+            }
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      document.getElementById('daily-logs-timeline').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        if (action === 'delete-log') {
+          state.dailyLogs = state.dailyLogs.filter((l) => l.id !== id);
+          saveState('Session removed');
+          renderDailyLogs();
+          renderStats();
+        } else if (action === 'edit-log') {
+          const log = state.dailyLogs.find((l) => l.id === id);
+          if (!log) return;
+          logEditId.value = log.id;
+          logDateInput.value = log.date || getTodayISO();
+          document.getElementById('log-paper').value = log.paperTitle || '';
+          logMinutesInput.value = log.minutes || 35;
+          document.getElementById('log-target').value = log.target || '';
+          document.getElementById('log-start').value = log.startedAt || '';
+          document.getElementById('log-finish').value = log.finishedAt || '';
+          document.getElementById('log-learned').value = log.learned || '';
+          document.getElementById('log-unclear').value = log.unclear || '';
+          logCancelEditBtn.classList.remove('hidden');
+          logFormMode.classList.remove('hidden');
+          logSubmitBtn.textContent = 'Update Session';
+          updateLogMinutesHint();
+          logForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      function renderStatusSummaryAndTopicBalance() {
+        const pillsEl = document.getElementById('status-summary-pills');
+        const barEl = document.getElementById('topic-balance-bar');
+        const legendEl = document.getElementById('topic-balance-legend');
+        const totalEl = document.getElementById('topic-balance-total');
+        if (!pillsEl || !barEl || !legendEl || !totalEl) return;
+
+        const currentFilter = filterStatus.value || 'All';
+        pillsEl.innerHTML = '';
+        ['All', ...STATUS_LIST].forEach((status) => {
+          const count = status === 'All'
+            ? state.papers.length
+            : state.papers.filter((p) => p.status === status).length;
+          const active = currentFilter === status;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = `${status} (${count})`;
+          btn.className = 'text-xs font-medium px-3 py-1 rounded-full transition-colors cursor-pointer';
+          btn.style.background = active ? 'var(--accent)' : 'var(--bg-card-soft)';
+          btn.style.color = active ? (state.theme === 'spirited' ? '#182328' : '#ffffff') : 'var(--text-muted)';
+          btn.style.border = `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`;
+          btn.addEventListener('click', () => {
+            filterStatus.value = status;
+            renderStatusSummaryAndTopicBalance();
+            renderPapers();
+          });
+          pillsEl.appendChild(btn);
+        });
+
+        const tagCounts = {};
+        let totalTags = 0;
+        state.papers.forEach((p) => {
+          (p.tags || []).forEach((t) => {
+            tagCounts[t] = (tagCounts[t] || 0) + 1;
+            totalTags++;
+          });
+        });
+
+        totalEl.textContent = `${totalTags} ${totalTags === 1 ? 'tag' : 'tags'}`;
+        barEl.innerHTML = '';
+        legendEl.innerHTML = '';
+
+        const entries = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
+        entries.forEach(([tag, count], idx) => {
+          const pct = totalTags ? (count / totalTags) * 100 : 0;
+          const color = TOPIC_COLORS[idx % TOPIC_COLORS.length];
+          const seg = document.createElement('div');
+          seg.style.width = `${pct}%`;
+          seg.style.background = color;
+          seg.title = `${tag}: ${count}`;
+          barEl.appendChild(seg);
+
+          const leg = document.createElement('span');
+          leg.className = 'inline-flex items-center gap-1';
+          leg.innerHTML = `<span class="w-2 h-2 rounded-full inline-block" style="background: ${color};"></span>${escapeHTML(tag)} (${count})`;
+          legendEl.appendChild(leg);
+        });
+      }
+
+      function renderPapers() {
+        const container = document.getElementById('papers-container');
+        const emptyEl = document.getElementById('papers-empty');
+        if (!container || !emptyEl) return;
+
+        const q = (paperSearch.value || '').trim().toLowerCase();
+        const st = filterStatus.value || 'All';
+        const tg = filterTag.value || 'All';
+
+        const filtered = state.papers.filter((p) => {
+          if (st !== 'All' && p.status !== st) return false;
+          if (tg !== 'All' && !(p.tags || []).includes(tg)) return false;
+          if (!q) return true;
+          const hay = [
+            p.title, p.author, p.year, p.summary, p.setup, p.metrics, p.questions, p.relevance, p.bibtex, (p.tags || []).join(' ')
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        container.innerHTML = '';
+        if (filtered.length === 0) {
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        filtered.forEach((p) => {
+          const card = document.createElement('article');
+          card.className = 'ghibli-soft p-4 sm:p-5 space-y-3 animate-fade';
+          const tagsHTML = (p.tags || [])
+            .map((t) => `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full" style="background: var(--sky-soft); color: var(--text-main);">${escapeHTML(t)}</span>`)
+            .join('');
+          const statusOpts = STATUS_LIST
+            .map((s) => `<option value="${s}" ${p.status === s ? 'selected' : ''}>${s}</option>`)
+            .join('');
+          const prioColor = p.priority === 'High' ? 'var(--coral)' : p.priority === 'Low' ? 'var(--text-soft)' : 'var(--amber)';
+
+          card.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="space-y-1.5 flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full" style="border: 1px solid ${prioColor}; color: ${prioColor};">
+                    ${escapeHTML(p.priority || 'Medium')}
+                  </span>
+                  ${tagsHTML}
+                </div>
+                <h3 class="font-cozy font-bold text-base sm:text-lg leading-snug">
+                  ${
+                    p.link
+                      ? `<a href="${escapeHTML(p.link)}" target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--text-main);">${escapeHTML(p.title)}</a>`
+                      : escapeHTML(p.title)
+                  }
+                </h3>
+                <p class="text-xs" style="color: var(--text-muted);">
+                  ${escapeHTML(p.author || 'Unknown author')}${p.year ? ` • ${escapeHTML(p.year)}` : ''}
+                </p>
+                ${p.summary ? `<p class="text-xs sm:text-sm leading-relaxed pt-0.5" style="color: var(--text-main);">${escapeHTML(p.summary)}</p>` : ''}
+              </div>
+
+              <div class="flex flex-wrap sm:flex-col items-center sm:items-end gap-2 shrink-0">
+                <select data-action="quick-status" data-id="${p.id}" class="ghibli-input text-xs font-medium px-2.5 py-1.5 cursor-pointer">
+                  ${statusOpts}
+                </select>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-action="toggle-expand" data-id="${p.id}" class="btn-soft text-[11px] px-2.5 py-1">
+                    ${p.expanded ? 'Hide Notes' : 'Notes'}
+                  </button>
+                  ${p.bibtex ? `<button type="button" data-action="copy-bibtex" data-bibtex="${escapeHTML(p.bibtex)}" class="btn-soft text-[11px] font-mono-code px-2 py-1" title="Copy BibTeX key">BibTeX</button>` : ''}
+                  <button type="button" data-action="edit-paper" data-id="${p.id}" class="btn-soft text-[11px] px-2.5 py-1">Edit</button>
+                  <button type="button" data-action="delete-paper" data-id="${p.id}" class="btn-soft text-[11px] px-2 py-1" style="color: var(--coral);">Delete</button>
+                </div>
+              </div>
+            </div>
+
+            ${
+              p.expanded
+                ? `<div class="pt-3 border-t grid grid-cols-1 md:grid-cols-2 gap-3 text-xs" style="border-color: var(--border);">
+                     <div>
+                       <p class="font-semibold uppercase tracking-wider text-[10px] mb-0.5" style="color: var(--text-muted);">Detector / Methodology Setup</p>
+                       <p style="color: var(--text-main);">${p.setup ? escapeHTML(p.setup) : '<span class="italic opacity-60">Not noted yet.</span>'}</p>
+                     </div>
+                     <div>
+                       <p class="font-semibold uppercase tracking-wider text-[10px] mb-0.5" style="color: var(--text-muted);">Key Equations / Metrics</p>
+                       <p style="color: var(--text-main);">${p.metrics ? escapeHTML(p.metrics) : '<span class="italic opacity-60">Not noted yet.</span>'}</p>
+                     </div>
+                     <div>
+                       <p class="font-semibold uppercase tracking-wider text-[10px] mb-0.5" style="color: var(--coral);">Open Questions / Confusion Points</p>
+                       <p style="color: var(--text-main);">${p.questions ? escapeHTML(p.questions) : '<span class="italic opacity-60">None listed.</span>'}</p>
+                     </div>
+                     <div>
+                       <p class="font-semibold uppercase tracking-wider text-[10px] mb-0.5" style="color: var(--accent-text);">Relevance to My Work</p>
+                       <p style="color: var(--text-main);">${p.relevance ? escapeHTML(p.relevance) : '<span class="italic opacity-60">Not noted yet.</span>'}</p>
+                     </div>
+                     ${
+                       p.followup
+                         ? `<div class="md:col-span-2">
+                              <p class="font-semibold uppercase tracking-wider text-[10px] mb-0.5" style="color: var(--text-muted);">Follow-up arXiv IDs</p>
+                              <p class="font-mono-code text-[11px]" style="color: var(--text-main);">${escapeHTML(p.followup)}</p>
+                            </div>`
+                         : ''
+                     }
+                   </div>`
+                : ''
+            }
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      document.getElementById('papers-container').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const { action, id, bibtex } = btn.dataset;
+        if (action === 'toggle-expand') {
+          const p = state.papers.find((x) => x.id === id);
+          if (p) {
+            p.expanded = !p.expanded;
+            saveState();
+            renderPapers();
+          }
+        } else if (action === 'copy-bibtex') {
+          fallbackCopy(bibtex);
+        } else if (action === 'edit-paper') {
+          const p = state.papers.find((x) => x.id === id);
+          if (p) openPaperForm(p);
+        } else if (action === 'delete-paper') {
+          state.papers = state.papers.filter((x) => x.id !== id);
+          saveState('Paper removed');
+          renderAll();
+        }
+      });
+
+      document.getElementById('papers-container').addEventListener('change', (e) => {
+        if (e.target.dataset.action === 'quick-status') {
+          const p = state.papers.find((x) => x.id === e.target.dataset.id);
+          if (p) {
+            p.status = e.target.value;
+            saveState(`Status set to ${p.status}`);
+            renderStatusSummaryAndTopicBalance();
+            renderStats();
+            if (p.status === 'Summarized' || p.status === 'Key Reference') {
+              triggerMochiReaction('proud', `Marked "${p.title.slice(0, 28)}..." as ${p.status}! So proud of you!`, ['🌸', '🍃', '✨', '⭐']);
+            }
+          }
+        }
+      });
+
+      paperSearch.addEventListener('input', renderPapers);
+      filterStatus.addEventListener('change', () => {
+        renderStatusSummaryAndTopicBalance();
+        renderPapers();
+      });
+      filterTag.addEventListener('change', renderPapers);
+
+      // Export & Import JSON Backup
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ehep-reading-garden-backup-${getTodayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup exported as JSON');
+      });
+
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(String(reader.result));
+            state = {
+              theme: imported.theme || state.theme,
+              customTags: Array.isArray(imported.customTags) ? imported.customTags : [],
+              dailyLogs: Array.isArray(imported.dailyLogs) ? imported.dailyLogs : [],
+              papers: Array.isArray(imported.papers) ? imported.papers : [],
+            };
+            applyTheme(state.theme);
+            saveState('Backup restored! 🌸');
+            renderAll();
+          } catch (err) {
+            console.error('Invalid JSON backup:', err);
+            showToast('Invalid JSON backup file');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      function renderAll() {
+        updatePaperSuggestions();
+        renderTagOptions();
+        renderStatusSummaryAndTopicBalance();
+        renderPapers();
+        renderDailyLogs();
+        renderStats();
+      }
+
+      // ===================================================================
+      // Living Animated Anime Companion ("Mochi") Logic
+      // ===================================================================
+      const STAGE_NAMES = [
+        'Spirit Ghost (Broken)',
+        'Newborn Sprout',
+        'Toddler Spirit',
+        'Young Scholar',
+        'Graduate Researcher',
+        'Wise Elder Sage',
+      ];
+
+      function computeLiveStage() {
+        if (state.hadStreak && currentLiveStreak === 0) return 0; // broken
+        if (currentLiveStreak >= 30) return 5;
+        if (currentLiveStreak >= 14) return 4;
+        if (currentLiveStreak >= 7) return 3;
+        if (currentLiveStreak >= 3) return 2;
+        return 1;
+      }
+
+      function buildMochiSVG(stage, mood) {
+        const isBroken = stage === 0;
+        const bodyFill = isBroken ? '#e6eef2' : '#fffdf7';
+        const strokeCol = isBroken ? '#7caac4' : '#4a5a4e';
+        const blush = mood === 'happy' || mood === 'proud' || mood === 'revived' ? '0.75' : '0.42';
+
+        // Eyes by mood/stage
+        let eyesSVG = '';
+        if (isBroken) {
+          eyesSVG = `
+            <path d="M29 44l6 6M35 44l-6 6" stroke="#5b7382" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M45 44l6 6M51 44l-6 6" stroke="#5b7382" stroke-width="2.4" stroke-linecap="round"/>`;
+        } else if (mood === 'happy' || mood === 'revived') {
+          eyesSVG = `
+            <text x="32" y="51" font-size="11" text-anchor="middle" fill="#d9a441">★</text>
+            <text x="48" y="51" font-size="11" text-anchor="middle" fill="#d9a441">★</text>`;
+        } else if (mood === 'proud') {
+          eyesSVG = `
+            <path d="M28 47q4-5 8 0" fill="none" stroke="${strokeCol}" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M44 47q4-5 8 0" fill="none" stroke="${strokeCol}" stroke-width="2.3" stroke-linecap="round"/>`;
+        } else if (mood === 'sleepy') {
+          eyesSVG = `
+            <path d="M28 47h8" stroke="${strokeCol}" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M44 47h8" stroke="${strokeCol}" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="58" y="34" font-size="10" fill="#7caac4" font-weight="bold">z</text>`;
+        } else {
+          eyesSVG = `
+            <circle class="mochi-eye-blink" cx="32" cy="46" r="3.4" fill="${strokeCol}"/>
+            <circle class="mochi-eye-blink" cx="48" cy="46" r="3.4" fill="${strokeCol}"/>
+            <circle cx="33.2" cy="44.8" r="1.1" fill="#ffffff"/>
+            <circle cx="49.2" cy="44.8" r="1.1" fill="#ffffff"/>`;
+        }
+
+        // Mouth
+        let mouthSVG = `<path d="M37 53q3 3 6 0" fill="none" stroke="${strokeCol}" stroke-width="1.8" stroke-linecap="round"/>`;
+        if (isBroken) mouthSVG = `<path d="M36 56q4-4 8 0" fill="none" stroke="#5b7382" stroke-width="1.8" stroke-linecap="round"/>`;
+        else if (mood === 'happy' || mood === 'revived') mouthSVG = `<path d="M36 52q4 6 8 0z" fill="#d47a63" stroke="${strokeCol}" stroke-width="1.2"/>`;
+        else if (mood === 'sleepy') mouthSVG = `<circle cx="40" cy="54" r="2.2" fill="none" stroke="${strokeCol}" stroke-width="1.6"/>`;
+
+        // Stage accessories
+        let topSVG = '';
+        let extraSVG = '';
+
+        if (stage === 0) {
+          topSVG = `
+            <ellipse cx="40" cy="14" rx="13" ry="4" fill="none" stroke="#d9a441" stroke-width="2"/>
+            <path d="M40 24c-2-5-8-4-7 1" fill="none" stroke="#8a7c66" stroke-width="2" stroke-linecap="round"/>`;
+          extraSVG = `<ellipse cx="40" cy="70" rx="22" ry="6" fill="#dce7ec" opacity="0.9"/>`;
+        } else if (stage === 1) {
+          topSVG = `<path d="M40 24c0-7 6-11 10-8-1 6-6 9-10 8z" fill="#6fa36d" stroke="${strokeCol}" stroke-width="1.2"/>`;
+          extraSVG = `<path d="M23 56q17 12 34 0c-1 8-7 12-17 12s-16-4-17-12z" fill="#e4f0f7" stroke="${strokeCol}" stroke-width="1.4"/>`;
+        } else if (stage === 2) {
+          topSVG = `
+            <path d="M40 24c-1-7-7-11-11-8 1 6 6 9 11 8z" fill="#6fa36d" stroke="${strokeCol}" stroke-width="1.2"/>
+            <path d="M40 24c1-7 7-11 11-8-1 6-6 9-11 8z" fill="#82b87d" stroke="${strokeCol}" stroke-width="1.2"/>`;
+        } else if (stage === 3) {
+          topSVG = `<path d="M40 24c1-7 7-11 11-8-1 6-6 9-11 8z" fill="#5d8a66" stroke="${strokeCol}" stroke-width="1.2"/>`;
+          extraSVG = `
+            <circle cx="32" cy="46" r="6.5" fill="none" stroke="#5d6e60" stroke-width="1.5"/>
+            <circle cx="48" cy="46" r="6.5" fill="none" stroke="#5d6e60" stroke-width="1.5"/>
+            <line x1="38.5" y1="46" x2="41.5" y2="46" stroke="#5d6e60" stroke-width="1.5"/>
+            <path d="M24 58q16 6 32 0" fill="none" stroke="#d47a63" stroke-width="4" stroke-linecap="round"/>
+            <rect x="50" y="54" width="12" height="10" rx="2" fill="#7caac4" stroke="${strokeCol}" stroke-width="1.2"/>`;
+        } else if (stage === 4) {
+          topSVG = `<path d="M18 42c0-18 10-26 22-26s22 8 22 26c-6-6-12-9-22-9s-16 3-22 9z" fill="#5d8a66" stroke="${strokeCol}" stroke-width="1.5"/>`;
+          extraSVG = `
+            <path d="M20 60q20 10 40 0l-4 9H24z" fill="#5d8a66" stroke="${strokeCol}" stroke-width="1.4"/>
+            <circle cx="62" cy="40" r="3" fill="#e5a94c"/>
+            <ellipse cx="62" cy="40" rx="7" ry="2.5" fill="none" stroke="#e5a94c" stroke-width="1.1" transform="rotate(-25 62 40)"/>`;
+        } else if (stage === 5) {
+          topSVG = `
+            <circle cx="40" cy="42" r="31" fill="none" stroke="#e5a94c" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.8"/>
+            <ellipse cx="40" cy="14" rx="14" ry="4" fill="none" stroke="#e5a94c" stroke-width="2"/>`;
+          extraSVG = `
+            <circle cx="32" cy="46" r="6" fill="none" stroke="#d9a441" stroke-width="1.4"/>
+            <circle cx="48" cy="46" r="6" fill="none" stroke="#d9a441" stroke-width="1.4"/>
+            <path d="M29 56q11 16 22 0z" fill="#ffffff" stroke="#c4bba0" stroke-width="1.2"/>
+            <line x1="65" y1="28" x2="65" y2="72" stroke="#8b6f4e" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="65" cy="24" r="3.5" fill="#7caac4"/>
+            <ellipse cx="65" cy="24" rx="8" ry="2.5" fill="none" stroke="#e5a94c" stroke-width="1.2" transform="rotate(28 65 24)"/>`;
+        }
+
+        const animClass = `mochi-anim-${isBroken ? 'broken' : mood}`;
+        return `
+          <svg viewBox="0 0 80 80" class="w-full h-full ${animClass}" aria-hidden="true">
+            ${topSVG}
+            <ellipse cx="40" cy="47" rx="22" ry="21" fill="${bodyFill}" stroke="${strokeCol}" stroke-width="1.8" opacity="${isBroken ? '0.82' : '1'}"/>
+            ${isBroken ? '' : `<ellipse cx="26" cy="51" rx="4" ry="2.4" fill="#e89a9a" opacity="${blush}"/>`}
+            ${isBroken ? '' : `<ellipse cx="54" cy="51" rx="4" ry="2.4" fill="#e89a9a" opacity="${blush}"/>`}
+            ${eyesSVG}
+            ${mouthSVG}
+            ${extraSVG}
+          </svg>
+        `;
+      }
+
+      function spawnMochiParticles(emojis) {
+        const host = document.getElementById('mochi-particles');
+        if (!host) return;
+        emojis.forEach((em, idx) => {
+          const span = document.createElement('span');
+          span.className = 'mochi-particle';
+          span.textContent = em;
+          span.style.left = `${14 + Math.random() * 62}%`;
+          span.style.top = `${10 + Math.random() * 35}%`;
+          span.style.animationDelay = `${idx * 0.12}s`;
+          host.appendChild(span);
+          setTimeout(() => span.remove(), 1400);
+        });
+      }
+
+      function renderMochi(customSpeech) {
+        const stage = mochiPreviewStage !== null ? mochiPreviewStage : computeLiveStage();
+        let mood = mochiPreviewMood || mochiMood;
+        if (mochiPreviewMood === null && mochiMood === 'idle') {
+          if (stage === 0) mood = 'broken';
+          else if (currentTodayMins === 0) mood = 'sleepy';
+        }
+
+        const host = document.getElementById('mochi-svg-host');
+        const badge = document.getElementById('mochi-stage-badge');
+        const speechEl = document.getElementById('mochi-speech-text');
+        if (!host || !badge || !speechEl) return;
+
+        host.innerHTML = buildMochiSVG(stage, mood);
+        badge.textContent = STAGE_NAMES[stage] || STAGE_NAMES[1];
+
+        if (customSpeech) {
+          speechEl.textContent = customSpeech;
+        } else if (stage === 0) {
+          speechEl.textContent = 'Oh no! Our streak broke... log a 30+ min session to revive me!';
+        } else if (mood === 'sleepy') {
+          speechEl.textContent = 'Ready to start 30+ mins of EHEP reading today?';
+        } else if (currentTodayMins >= 30) {
+          speechEl.textContent = `Day ${currentLiveStreak} blooming! Click a tip below to add papers or notes.`;
+        } else {
+          speechEl.textContent = `Log ${Math.max(1, 30 - currentTodayMins)} more min today to keep growing!`;
+        }
+      }
+
+      function triggerMochiReaction(mood, speech, particles) {
+        mochiMood = mood;
+        mochiPreviewStage = null;
+        mochiPreviewMood = null;
+        document.getElementById('mochi-bubble').classList.remove('hidden');
+        renderMochi(speech);
+        if (particles && particles.length) spawnMochiParticles(particles);
+        clearTimeout(mochiMoodTimer);
+        mochiMoodTimer = setTimeout(() => {
+          mochiMood = 'idle';
+          renderMochi();
+        }, 4200);
+      }
+
+      // Companion UI Events
+      document.getElementById('mochi-avatar-btn').addEventListener('click', () => {
+        document.getElementById('mochi-bubble').classList.toggle('hidden');
+      });
+      document.getElementById('mochi-close-btn').addEventListener('click', () => {
+        document.getElementById('mochi-bubble').classList.add('hidden');
+      });
+      document.getElementById('mochi-preview-toggle').addEventListener('click', () => {
+        document.getElementById('mochi-preview-panel').classList.toggle('hidden');
+      });
+
+      document.getElementById('mochi-preview-panel').addEventListener('click', (e) => {
+        const stBtn = e.target.closest('button[data-preview-stage]');
+        if (stBtn) {
+          mochiPreviewStage = Number(stBtn.dataset.previewStage);
+          renderMochi(`Previewing: ${STAGE_NAMES[mochiPreviewStage]}`);
+          return;
+        }
+        const mdBtn = e.target.closest('button[data-preview-mood]');
+        if (mdBtn) {
+          mochiPreviewMood = mdBtn.dataset.previewMood;
+          renderMochi(`Expression: ${mochiPreviewMood}`);
+          if (mochiPreviewMood === 'happy') spawnMochiParticles(['⭐', '✨', '💚']);
+          if (mochiPreviewMood === 'proud') spawnMochiParticles(['🌸', '🍃', '✨']);
+        }
+      });
+
+      document.getElementById('mochi-preview-reset').addEventListener('click', () => {
+        mochiPreviewStage = null;
+        mochiPreviewMood = null;
+        mochiMood = 'idle';
+        renderMochi();
+      });
+
+      // Guided "Where to add what" smooth-scroll + highlight
+      document.querySelectorAll('button[data-guide]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.guide;
+          let el = null;
+          let msg = '';
+          if (target === 'log') {
+            el = document.getElementById('section-daily-log');
+            msg = 'Add today’s minutes, Start/Finish points, what you learned & what’s unclear right here!';
+          } else if (target === 'paper') {
+            el = document.getElementById('section-paper-library');
+            openPaperForm(null);
+            msg = 'Fill in the paper title, arXiv/DOI link, tags, and BibTeX key here!';
+          } else if (target === 'filter') {
+            el = document.getElementById('paper-search');
+            msg = 'Search by title/author/notes or filter by status and tag here!';
+          } else if (target === 'export') {
+            el = document.getElementById('export-json-btn');
+            msg = 'Click Export JSON here anytime to back up your reading garden!';
+          }
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.remove('guide-highlight');
+            void el.offsetWidth;
+            el.classList.add('guide-highlight');
+            setTimeout(() => el.classList.remove('guide-highlight'), 2900);
+          }
+          renderMochi(msg);
+        });
+      });
+
+      // Initialize
+      applyTheme(state.theme);
+      updateLogMinutesHint();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
